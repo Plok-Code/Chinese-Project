@@ -1,0 +1,34 @@
+{
+  "name": "@mandarin-trainer/content",
+  "version": "1.0.0",
+  "description": "Content data package for Mandarin Trainer",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "vocabulary.json",
+    "pinyin_fr_rules.json",
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "validate": "node scripts/validate-content.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./vocabulary": {
+      "types": "./vocabulary.d.ts", 
+      "default": "./vocabulary.json"
+    },
+    "./phonetics": {
+      "types": "./phonetics.d.ts",
+      "default": "./pinyin_fr_rules.json"
+    }
+  }
+}

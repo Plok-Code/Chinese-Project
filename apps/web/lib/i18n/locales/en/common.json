@@ -1,0 +1,76 @@
+{
+  "navigation": {
+    "home": "Home",
+    "pronunciation": "Pronunciation",
+    "reading": "Reading",
+    "culture": "Culture",
+    "guide": "Guide",
+    "help": "Help"
+  },
+  "homepage": {
+    "title": "Mandarin Trainer",
+    "subtitle": "Master Chinese pronunciation with our innovative method combining French phonetics and interactive exercises",
+    "discover": "Discover",
+    "whyTitle": "Why Mandarin Trainer?",
+    "features": {
+      "phonetics": {
+        "title": "French phonetics",
+        "description": "Unique transcription system for French speakers"
+      },
+      "audio": {
+        "title": "Interactive audio",
+        "description": "Exercises with voice recognition and feedback"
+      },
+      "pwa": {
+        "title": "Progressive Web App",
+        "description": "Works offline and on all your devices"
+      }
+    }
+  },
+  "pronunciation": {
+    "title": "Pronunciation",
+    "subtitle": "Learn Mandarin tones, initials and finals with interactive exercises",
+    "modules": {
+      "initials": {
+        "title": "Initials",
+        "description": "Consonants at the beginning of syllables"
+      },
+      "finals": {
+        "title": "Finals",
+        "description": "Vowels and vowel groups"
+      },
+      "tones": {
+        "title": "Tones",
+        "description": "The 4 tones + neutral tone"
+      },
+      "sandhi": {
+        "title": "Sandhi",
+        "description": "Tonal modifications in context"
+      }
+    },
+    "tonesSection": {
+      "title": "The 4 Mandarin tones",
+      "tone1": {
+        "name": "Flat",
+        "description": "Constant pitch"
+      },
+      "tone2": {
+        "name": "Rising",
+        "description": "From low to high"
+      },
+      "tone3": {
+        "name": "Falling-rising",
+        "description": "Falls then rises"
+      },
+      "tone4": {
+        "name": "Falling",
+        "description": "From high to low"
+      }
+    }
+  },
+  "common": {
+    "lessons": "lessons",
+    "articles": "articles",
+    "readTime": "min read"
+  }
+}

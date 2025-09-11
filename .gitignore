@@ -143,3 +143,6 @@ packages/*/dist
 apps/*/dist
 apps/*/.next
 services/*/dist
+
+# Claude AI assistant files
+.claude/

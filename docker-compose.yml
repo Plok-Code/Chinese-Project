@@ -1,23 +1,24 @@
 version: '3.8'
 
 services:
-  frontend:
+  web:
     build:
-      context: ./frontend
+      context: ./apps/web
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
     volumes:
-      - ./frontend:/app
+      - ./apps/web:/app
       - /app/node_modules
+      - /app/.next
     depends_on:
-      - backend
+      - speech-api
 
-  backend:
+  speech-api:
     build:
-      context: ./backend
+      context: ./services/speech-api
       dockerfile: Dockerfile
     ports:
       - "8000:8000"
@@ -27,8 +28,24 @@ services:
       - REDIS_URL=redis://redis:6379
       - CORS_ORIGINS=["http://localhost:3000"]
     volumes:
-      - ./backend:/app
-      - ./3.json:/app/data/vocabulary.json:ro
+      - ./services/speech-api:/app
+      - ./packages/content/vocabulary.json:/app/data/vocabulary.json:ro
+      - ./packages/content/pinyin_fr_rules.json:/app/data/pinyin_fr_rules.json:ro
+    depends_on:
+      - redis
+
+  srs-api:
+    build:
+      context: ./services/srs-api
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - PYTHONPATH=/app
+      - DATABASE_URL=sqlite:///./srs.db
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ./services/srs-api:/app
     depends_on:
       - redis
 

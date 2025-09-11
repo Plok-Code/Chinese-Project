@@ -35,12 +35,12 @@ docker-compose up -d
 ### Local Development (without Docker)
 ```bash
 # Frontend
-cd frontend
+cd apps/web
 npm install
 npm run dev
 
-# Backend
-cd backend
+# Backend (when implemented)
+cd services/speech-api
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
@@ -49,30 +49,23 @@ uvicorn main:app --reload
 
 ```
 mandarin-trainer/
-├── frontend/                    # Next.js TypeScript app
-│   ├── src/
-│   │   ├── app/                # Next.js 14 app router
-│   │   ├── components/         # React components
-│   │   ├── lib/
-│   │   │   ├── domain/         # Domain services
-│   │   │   └── infrastructure/ # External adapters
-│   │   ├── types/              # TypeScript definitions
-│   │   ├── hooks/              # Custom React hooks
-│   │   └── store/              # State management
-│   ├── package.json
-│   └── tsconfig.json
-├── backend/                     # FastAPI Python app
-│   ├── app/
-│   │   ├── domain/             # Business entities
-│   │   ├── application/        # Use cases
-│   │   ├── infrastructure/     # External systems
-│   │   ├── api/                # HTTP endpoints
-│   │   └── core/               # Configuration
-│   ├── requirements.txt
-│   └── main.py
-├── legacy/                      # Original prototype files
-├── docs/                        # Documentation
-├── scripts/                     # Build and deployment scripts
+├── apps/
+│   └── web/                    # Next.js 14 TypeScript app
+│       ├── app/                # Next.js app router
+│       ├── components/         # React components
+│       ├── lib/                # Utilities and domain logic
+│       ├── package.json
+│       └── tsconfig.json
+├── services/                   # Backend microservices
+│   ├── speech-api/            # Speech recognition & synthesis
+│   └── srs-api/               # Spaced repetition system
+├── packages/                   # Shared packages
+│   └── content/               # Vocabulary & phonetics data
+│       ├── vocabulary.json    # 3000+ HSK words
+│       └── pinyin_fr_rules.json # French phonetic rules
+├── content/                   # MDX articles and guides
+├── scripts/                   # Build and deployment scripts
+├── turbo.json                 # Turbo monorepo config
 ├── docker-compose.yml
 └── README.md
 ```
@@ -96,16 +89,17 @@ mandarin-trainer/
 
 ### Code Quality
 ```bash
-# Frontend
+# Monorepo commands
+npm run lint          # Lint all packages
+npm run type-check    # TypeScript checking
+npm run test          # Run all tests
+npm run format        # Format all code
+
+# Per-package commands
+cd apps/web
 npm run lint
 npm run type-check
 npm run test
-
-# Backend
-black app/
-isort app/
-mypy app/
-pytest
 ```
 
 ### API Documentation
