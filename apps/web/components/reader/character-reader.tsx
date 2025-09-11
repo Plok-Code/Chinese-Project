@@ -117,8 +117,8 @@ export default function CharacterReader() {
     return gainNodeRef.current;
   }, [state.metroVolume]);
 
-  // Métronome
-  const playMetronomeClick = useCallback(() => {
+  // Métronome avec callback pour surlignage
+  const playMetronomeClick = useCallback((shouldHighlight = false) => {
     const audioContext = getAudioContext();
     const gainNode = getGainNode();
     
@@ -137,16 +137,42 @@ export default function CharacterReader() {
     oscillator.start(audioContext.currentTime);
     oscillator.stop(audioContext.currentTime + 0.06);
 
-    // Animation visuelle
+    // Animation visuelle du beat indicator
     if (beatIndicatorRef.current) {
       beatIndicatorRef.current.classList.add('active');
       setTimeout(() => {
         if (beatIndicatorRef.current) {
           beatIndicatorRef.current.classList.remove('active');
         }
-      }, 100);
+      }, 80);
     }
-  }, [getAudioContext, getGainNode]);
+
+    // Surlignage en mode grille
+    if (shouldHighlight && state.sequence.length > 0) {
+      setState(prev => {
+        const newIndex = (prev.currentSyllableIndex + 1) % state.sequence.length;
+        setActiveSyllable(newIndex);
+        return { ...prev, currentSyllableIndex: newIndex };
+      });
+    }
+  }, [getAudioContext, getGainNode, state.sequence.length]);
+
+  // Mettre en surbrillance la syllabe active
+  const setActiveSyllable = useCallback((index: number) => {
+    if (!readerRef.current) return;
+
+    const previousActive = readerRef.current.querySelector('.syllable.active');
+    if (previousActive) {
+      previousActive.classList.remove('active');
+    }
+
+    if (index >= 0) {
+      const currentSyllable = readerRef.current.querySelector(`[data-idx="${index}"]`);
+      if (currentSyllable) {
+        currentSyllable.classList.add('active');
+      }
+    }
+  }, []);
 
   // Conversion des mots HSK en syllabes
   const wordToSyllables = useCallback((word: HSKWord): Syllable[] => {
@@ -251,23 +277,6 @@ export default function CharacterReader() {
     readerRef.current.innerHTML = html;
   }, [state.view, applySandhiRules]);
 
-  // Mettre en surbrillance la syllabe active
-  const setActiveSyllable = useCallback((index: number) => {
-    if (!readerRef.current) return;
-
-    const previousActive = readerRef.current.querySelector('.syllable.active');
-    if (previousActive) {
-      previousActive.classList.remove('active');
-    }
-
-    if (index >= 0) {
-      const currentSyllable = readerRef.current.querySelector(`[data-idx="${index}"]`);
-      if (currentSyllable) {
-        currentSyllable.classList.add('active');
-      }
-    }
-  }, []);
-
   // Timing élastique
   const startElasticTiming = useCallback((sequence: Syllable[]) => {
     if (elasticTimerRef.current) {
@@ -278,12 +287,12 @@ export default function CharacterReader() {
     let currentIndex = state.currentSyllableIndex;
 
     const tick = () => {
-      // Jouer le clic du métronome à chaque syllabe
-      playMetronomeClick();
-      
       currentIndex = (currentIndex + 1) % renderedSequence.length;
-      setState(prev => ({ ...prev, currentSyllableIndex: currentIndex }));
+      
+      // Jouer le son métronome et surligner immédiatement
+      playMetronomeClick();
       setActiveSyllable(currentIndex);
+      setState(prev => ({ ...prev, currentSyllableIndex: currentIndex }));
 
       const syllable = renderedSequence[currentIndex];
       if (!syllable) return;
@@ -310,20 +319,13 @@ export default function CharacterReader() {
     const interval = 60000 / state.bpm;
     
     const tick = () => {
-      playMetronomeClick();
-      
-      if (state.sequence.length > 0) {
-        setState(prev => {
-          const newIndex = (prev.currentSyllableIndex + 1) % state.sequence.length;
-          setActiveSyllable(newIndex);
-          return { ...prev, currentSyllableIndex: newIndex };
-        });
-      }
+      // Jouer le clic ET surligner
+      playMetronomeClick(true);
     };
 
     tick(); // Premier tick immédiat
     metronomeTimerRef.current = setInterval(tick, interval);
-  }, [state.bpm, state.sequence.length, playMetronomeClick, setActiveSyllable]);
+  }, [state.bpm, playMetronomeClick]);
 
   // Fonction TAP pour détecter le tempo
   const handleTap = useCallback(() => {
@@ -706,41 +708,24 @@ export default function CharacterReader() {
 
       <style jsx>{`
         .syllable {
-          display: inline-flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 0.4rem 0.7rem;
-          border-radius: 12px;
-          margin: 0.2rem 0.4rem;
-          transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-          position: relative;
-          vertical-align: middle;
-          font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
-          font-size: 2rem;
-          line-height: 2.2;
-          cursor: pointer;
-          background: rgba(255, 255, 255, 0.4);
-          border: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        .syllable:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .syllable.view-n2 {
           display: inline-block;
+          padding: 0.3rem 0.6rem;
+          margin: 0.2rem 0.3rem;
+          border-radius: 8px;
+          font-family: 'Noto Sans SC', system-ui, sans-serif;
+          font-size: 1.8rem;
+          line-height: 1.4;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          position: relative;
+          background: rgba(255, 255, 255, 0.8);
         }
         
         .syllable.active {
-          background: rgba(26, 115, 232, 0.15) !important;
-          outline: 2px solid #1A73E8;
-          outline-offset: 2px;
-          transform: translateY(-2px) scale(1.06);
-          box-shadow: 0 6px 20px rgba(26, 115, 232, 0.25);
-          z-index: 10;
-          position: relative;
+          background: #1A73E8 !important;
+          color: white !important;
+          transform: scale(1.1);
+          box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
         }
 
         /* Coloration par tons avec soulignage coloré */
@@ -827,30 +812,28 @@ export default function CharacterReader() {
           filter: saturate(110%);
         }
 
-        /* Zone de lecture avec style original */
+        /* Zone de lecture simplifiée */
         .reader-section {
-          background: #F8F9FA;
-          border: 1px solid #E2E8F0;
-          border-radius: 14px;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.12);
-          padding: 2rem 1.5rem;
+          background: #F5F5F5;
+          border: 1px solid #ddd;
+          border-radius: 10px;
+          padding: 2rem;
           margin-top: 1.5rem;
-          min-height: 240px;
+          min-height: 200px;
         }
         
         .reader-zone {
-          font-size: 2rem;
-          font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
-          line-height: 2.4;
-          word-break: break-word;
-          overflow-wrap: anywhere;
+          font-size: 1.8rem;
+          line-height: 2.5;
+          text-align: center;
           padding: 1rem;
-          background: rgba(255, 255, 255, 0.7);
-          border-radius: 10px;
-          min-height: 180px;
+          background: white;
+          border-radius: 8px;
+          min-height: 150px;
           display: flex;
           align-items: center;
           justify-content: center;
+          flex-wrap: wrap;
         }
       `}</style>
     </div>
