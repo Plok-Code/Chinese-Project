@@ -247,11 +247,24 @@ export default function CharacterReader() {
     let attempts = 0;
     const maxAttempts = state.length * 10; // Éviter les boucles infinies
     
+    // Priorité aux mots multi-syllabes pour plus de variété
+    const multiSyllabeWords = validWords.filter(w => w.tones_pattern.includes('-'));
+    const singleSyllabeWords = validWords.filter(w => !w.tones_pattern.includes('-'));
+    
+    console.log(`Génération séquence: ${multiSyllabeWords.length} mots multi-syllabes, ${singleSyllabeWords.length} mono-syllabes`);
+    
     while (sequence.length < state.length && attempts < maxAttempts) {
       attempts++;
-      const randomWord = validWords[Math.floor(Math.random() * validWords.length)];
+      
+      // 70% de chance de choisir un mot multi-syllabe si disponible
+      const useMultiSyllable = multiSyllabeWords.length > 0 && Math.random() < 0.7;
+      const wordList = useMultiSyllable ? multiSyllabeWords : singleSyllabeWords.length > 0 ? singleSyllabeWords : validWords;
+      
+      const randomWord = wordList[Math.floor(Math.random() * wordList.length)];
       if (randomWord) {
         const syllables = wordToSyllables(randomWord);
+        console.log(`Mot choisi: ${randomWord.simplified} (${syllables.length} syllabes) - ${syllables.map(s => s.tone).join('-')}`);
+        
         // Ajouter toutes les syllabes du mot
         for (const syllable of syllables) {
           if (sequence.length >= state.length) break;
@@ -291,6 +304,11 @@ export default function CharacterReader() {
     const html = renderedSequence.map((syllable, index) => {
       let content = '';
       let className = `mandarin-syllable tone-${syllable.tone}`;
+      
+      // Ajouter classe pour espacement différentiel
+      if (syllable.boundary === 'word-end') {
+        className += ' word-end';
+      }
 
       switch (state.view) {
         case 'N1':
@@ -308,7 +326,7 @@ export default function CharacterReader() {
       }
 
       return `<span class="${className}" data-tone="${syllable.tone}" data-idx="${index}">${content}</span>`;
-    }).join(' ');
+    }).join('');
 
     readerRef.current.innerHTML = html;
   }, [state.view, applySandhiRules]);
@@ -489,7 +507,7 @@ export default function CharacterReader() {
           .mandarin-syllable {
             display: inline-block;
             padding: 8px 12px;
-            margin: 4px 6px;
+            margin: 4px 2px;
             border-radius: 8px;
             font-family: 'Noto Sans SC', system-ui, sans-serif;
             font-size: 1.5rem;
@@ -498,6 +516,11 @@ export default function CharacterReader() {
             transition: all 0.2s ease;
             background: rgba(255, 255, 255, 0.9);
             border: 1px solid rgba(0, 0, 0, 0.1);
+          }
+          
+          /* Espacement large après la dernière syllabe d'un mot */
+          .mandarin-syllable.word-end {
+            margin-right: 16px;
           }
           
           .mandarin-syllable.active {
