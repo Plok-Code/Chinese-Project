@@ -139,10 +139,10 @@ export default function CharacterReader() {
 
     // Animation visuelle du beat indicator
     if (beatIndicatorRef.current) {
-      beatIndicatorRef.current.classList.add('active');
+      beatIndicatorRef.current.classList.add('mandarin-beat-active');
       setTimeout(() => {
         if (beatIndicatorRef.current) {
-          beatIndicatorRef.current.classList.remove('active');
+          beatIndicatorRef.current.classList.remove('mandarin-beat-active');
         }
       }, 80);
     }
@@ -161,7 +161,7 @@ export default function CharacterReader() {
   const setActiveSyllable = useCallback((index: number) => {
     if (!readerRef.current) return;
 
-    const previousActive = readerRef.current.querySelector('.syllable.active');
+    const previousActive = readerRef.current.querySelector('.mandarin-syllable.active');
     if (previousActive) {
       previousActive.classList.remove('active');
     }
@@ -253,18 +253,17 @@ export default function CharacterReader() {
     
     const html = renderedSequence.map((syllable, index) => {
       let content = '';
-      let className = `syllable tone-${syllable.tone}`;
+      let className = `mandarin-syllable tone-${syllable.tone}`;
 
       switch (state.view) {
         case 'N1':
-          content = `${syllable.pinyin}<span class="sub-text">[aide fr]</span>`;
+          content = `${syllable.pinyin}<br><small>[aide fr]</small>`;
           break;
         case 'N2':
           content = syllable.pinyin;
-          className += ' view-n2';
           break;
         case 'N3':
-          content = `${syllable.char}<span class="sub-text">${syllable.pinyin}</span>`;
+          content = `${syllable.char}<br><small>${syllable.pinyin}</small>`;
           break;
         case 'N4':
           content = syllable.char;
@@ -447,6 +446,57 @@ export default function CharacterReader() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+      {/* CSS Global pour éviter les problèmes styled-jsx */}
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          .mandarin-syllable {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 4px 6px;
+            border-radius: 8px;
+            font-family: 'Noto Sans SC', system-ui, sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+          }
+          
+          .mandarin-syllable.active {
+            background: #1A73E8 !important;
+            color: white !important;
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+            z-index: 10;
+          }
+          
+          .mandarin-syllable.tone-1 { color: #2ECC71; }
+          .mandarin-syllable.tone-2 { color: #3498DB; }
+          .mandarin-syllable.tone-3 { color: #9B59B6; }
+          .mandarin-syllable.tone-4 { color: #E74C3C; }
+          .mandarin-syllable.tone-0 { color: #95A5A6; }
+          
+          .mandarin-reader-zone {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            min-height: 200px;
+            border: 1px solid #e9ecef;
+            margin: 1rem 0;
+          }
+          
+          .mandarin-beat-active {
+            background: #dc3545 !important;
+            transform: scale(1.3);
+            opacity: 1 !important;
+          }
+        `
+      }} />
+      
       {/* Ornements de fond */}
       <div className="fixed inset-0 bg-ornaments opacity-5 pointer-events-none"></div>
 
@@ -464,7 +514,7 @@ export default function CharacterReader() {
           
           <div 
             ref={beatIndicatorRef}
-            className="w-4 h-4 bg-red-500 rounded-full opacity-0 transition-opacity duration-100 beat-indicator"
+            className="w-4 h-4 bg-gray-400 rounded-full opacity-60 transition-all duration-100"
             title="Métronome"
           />
         </header>
@@ -688,10 +738,10 @@ export default function CharacterReader() {
         </section>
 
         {/* Zone de lecture */}
-        <section className="reader-section">
+        <section>
           <div
             ref={readerRef}
-            className="min-h-[200px] text-center leading-relaxed text-2xl reader-zone"
+            className="mandarin-reader-zone"
             aria-live="polite"
           >
             {state.sequence.length === 0 && (
@@ -706,136 +756,6 @@ export default function CharacterReader() {
         </section>
       </div>
 
-      <style jsx>{`
-        .syllable {
-          display: inline-block;
-          padding: 0.3rem 0.6rem;
-          margin: 0.2rem 0.3rem;
-          border-radius: 8px;
-          font-family: 'Noto Sans SC', system-ui, sans-serif;
-          font-size: 1.8rem;
-          line-height: 1.4;
-          cursor: pointer;
-          transition: all 0.2s ease;
-          position: relative;
-          background: rgba(255, 255, 255, 0.8);
-        }
-        
-        .syllable.active {
-          background: #1A73E8 !important;
-          color: white !important;
-          transform: scale(1.1);
-          box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
-        }
-
-        /* Coloration par tons avec soulignage coloré */
-        .syllable::after {
-          content: '';
-          position: absolute;
-          left: 8px;
-          right: 8px;
-          bottom: 6px;
-          height: 4px;
-          border-radius: 999px;
-          opacity: 0.22;
-          filter: blur(0.2px);
-        }
-        
-        .syllable.tone-1 { 
-          color: #2ECC71 !important; 
-        }
-        .syllable.tone-1::after { 
-          background: #2ECC71; 
-        }
-        
-        .syllable.tone-2 { 
-          color: #3498DB !important; 
-        }
-        .syllable.tone-2::after { 
-          background: #3498DB; 
-        }
-        
-        .syllable.tone-3 { 
-          color: #9B59B6 !important; 
-        }
-        .syllable.tone-3::after { 
-          background: #9B59B6; 
-        }
-        
-        .syllable.tone-4 { 
-          color: #E74C3C !important; 
-        }
-        .syllable.tone-4::after { 
-          background: #E74C3C; 
-        }
-        
-        .syllable.tone-0 { 
-          color: #95A5A6 !important; 
-        }
-        .syllable.tone-0::after { 
-          background: #95A5A6; 
-        }
-        
-        .sub-text {
-          display: block;
-          font-size: 1rem;
-          opacity: 0.8;
-          line-height: 1.2;
-          font-family: 'Inter', system-ui, sans-serif;
-          color: #667085;
-        }
-        
-        .beat-indicator {
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background: #CBD5E0;
-          transition: transform 0.06s ease, background 0.06s ease;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-        }
-        
-        .beat-indicator.active {
-          background: #111827 !important;
-          transform: scale(1.28);
-          opacity: 1 !important;
-        }
-        
-        .bg-ornaments {
-          position: fixed;
-          inset: -20vh -10vw auto -10vw;
-          height: 60vh;
-          z-index: -1;
-          background: 
-            radial-gradient(800px 380px at 20% 10%, rgba(26,115,232,0.08), transparent 65%),
-            radial-gradient(600px 320px at 80% 90%, rgba(155,89,182,0.08), transparent 60%),
-            radial-gradient(900px 500px at 50% 10%, rgba(46,204,113,0.06), transparent 70%);
-          filter: saturate(110%);
-        }
-
-        /* Zone de lecture simplifiée */
-        .reader-section {
-          background: #F5F5F5;
-          border: 1px solid #ddd;
-          border-radius: 10px;
-          padding: 2rem;
-          margin-top: 1.5rem;
-          min-height: 200px;
-        }
-        
-        .reader-zone {
-          font-size: 1.8rem;
-          line-height: 2.5;
-          text-align: center;
-          padding: 1rem;
-          background: white;
-          border-radius: 8px;
-          min-height: 150px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-wrap: wrap;
-        }
-      `}</style>
     </div>
   );
 }
