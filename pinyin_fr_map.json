@@ -1,0 +1,28 @@
+{
+  "gao": { "fr": "gaou", "initial": "g", "final": "ao" },
+  "guo": { "fr": "gouo", "initial": "g", "final": "uo" },
+  "han": { "fr": "han", "initial": "h", "final": "an" },
+  "hao": { "fr": "haou", "initial": "h", "final": "ao" },
+  "ni":  { "fr": "ni", "initial": "n", "final": "i" },
+  "peng":{ "fr": "pʰeung", "initial": "p", "final": "eng" },
+  "xi":  { "fr": "chi", "initial": "x", "final": "i" },
+  "xie": { "fr": "chié", "initial": "x", "final": "ie" },
+  "xing":{ "fr": "ching", "initial": "x", "final": "ing" },
+  "xue": { "fr": "chué", "initial": "x", "final": "üe" },
+
+  "you": { "fr": "yo", "initial": "y", "final": "ou" },
+  "ya":  { "fr": "ya", "initial": "y", "final": "a" },
+  "ye":  { "fr": "yé", "initial": "y", "final": "e" },
+  "yao": { "fr": "yao", "initial": "y", "final": "ao" },
+  "yan": { "fr": "yan", "initial": "y", "final": "an" },
+  "yang":{ "fr": "yang", "initial": "y", "final": "ang" },
+  "yin": { "fr": "in", "initial": "y", "final": "in" },
+  "ying":{ "fr": "ing", "initial": "y", "final": "ing" },
+  "yong":{ "fr": "yong", "initial": "y", "final": "iong" },
+  "yu":  { "fr": "u", "initial": "y", "final": "ü" },
+  "yue": { "fr": "ué", "initial": "y", "final": "üe" },
+  "yuan":{ "fr": "üan", "initial": "y", "final": "üan" },
+  "yun": { "fr": "ün", "initial": "y", "final": "ün" },
+
+  "zhong": { "fr": "joung", "initial": "zh", "final": "ong" }
+}

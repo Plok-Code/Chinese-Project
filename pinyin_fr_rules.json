@@ -1,0 +1,122 @@
+{
+  "initials": {
+    "": { "fr": "", "note": "aucune initiale (ex: ai, ou, er…)" },
+    "b": { "fr": "b", "note": "non aspiré" },
+    "p": { "fr": "pʰ", "note": "aspiré" },
+    "m": { "fr": "m" },
+    "f": { "fr": "f" },
+    "d": { "fr": "d", "note": "non aspiré" },
+    "t": { "fr": "tʰ", "note": "aspiré" },
+    "n": { "fr": "n" },
+    "l": { "fr": "l" },
+    "g": { "fr": "g", "note": "non aspiré" },
+    "k": { "fr": "kʰ", "note": "aspiré" },
+    "h": { "fr": "h" },
+    "j": { "fr": "dj", "note": "alvéolo-palatale" },
+    "q": { "fr": "tch", "note": "alvéolo-palatale aspirée" },
+    "x": { "fr": "ch", "note": "alvéolo-palatale douce" },
+    "zh": { "fr": "j", "note": "rétroflexe" },
+    "ch": { "fr": "tch", "note": "rétroflexe aspirée" },
+    "sh": { "fr": "ch", "note": "rétroflexe" },
+    "r": { "fr": "rj", "note": "proche de « je »" },
+    "z": { "fr": "dz" },
+    "c": { "fr": "ts", "note": "aspiré" },
+    "s": { "fr": "s" },
+    "y": { "fr": "y", "note": "glide [j]. Règles spéciales ci-dessous" },
+    "w": { "fr": "w", "note": "glide [w]. Règles spéciales ci-dessous" }
+  },
+  "finals": {
+    "a": "a",
+    "o": "o",
+    "e": "e",
+    "er": "eurr",
+
+    "ai": "aï",
+    "ei": "é",
+    "ao": "aou",
+    "ou": "o",
+
+    "an": "an",
+    "en": "eun",
+    "ang": "ang",
+    "eng": "eung",
+    "ong": "oung",
+
+    "i": "i",
+    "ia": "ia",
+    "ian": "ian",
+    "iang": "iang",
+    "iao": "iao",
+    "ie": "ié",
+    "in": "in",
+    "ing": "ing",
+    "io": "io",
+    "iong": "yong",
+    "iou": "yo",
+
+    "u": "ou",
+    "ua": "oua",
+    "uai": "ouaï",
+    "uan": "ouan",
+    "uang": "ouang",
+    "uo": "ouo",
+    "uei": "oué",
+    "uen": "ouen",
+    "ueng": "oueng",
+
+    "ü": "u",
+    "üe": "ué",
+    "ün": "ün",
+    "üan": "üan"
+  },
+  "special_syllables": {
+    "zi": "dzeu",
+    "ci": "tseu",
+    "si": "seu",
+    "zhi": "je",
+    "chi": "tche",
+    "shi": "che",
+    "ri": "rje"
+  },
+  "rewrites": [
+    { "pattern": "iu", "to": "iou" },
+    { "pattern": "ui", "to": "uei" },
+
+    { "pattern": "^([bpmf])o$", "to": "\\1uo" },
+
+    { "pattern": "^you$", "to": "iou" },
+    { "pattern": "^yong$", "to": "iong" },
+    { "pattern": "^yu$", "to": "ü" },
+    { "pattern": "^yue$", "to": "üe" },
+    { "pattern": "^yuan$", "to": "üan" },
+    { "pattern": "^yun$", "to": "ün" },
+    { "pattern": "^yi$", "to": "i" },
+
+    { "pattern": "^wu$", "to": "u" },
+    { "pattern": "^wo$", "to": "uo" },
+    { "pattern": "^wai$", "to": "uai" },
+    { "pattern": "^wei$", "to": "uei" },
+    { "pattern": "^wan$", "to": "uan" },
+    { "pattern": "^weng$", "to": "ueng" },
+    { "pattern": "^wen$", "to": "uen" },
+
+    { "pattern": "^([jqx])u$", "to": "\\1ü" },
+    { "pattern": "^([jqx])ue$", "to": "\\1üe" },
+    { "pattern": "^([jqx])uan$", "to": "\\1üan" },
+    { "pattern": "^([jqx])un$", "to": "\\1ün" },
+
+    { "pattern": "^([nl])v$", "to": "\\1ü" },
+    { "pattern": "^([nl])ve$", "to": "\\1üe" },
+    { "pattern": "^([nl])van$", "to": "\\1üan" },
+    { "pattern": "^([nl])vn$", "to": "\\1ün" }
+  ],
+  "assembly": {
+    "joiner": "",
+    "suppress_space_when_initial_empty": true
+  },
+  "notes": [
+    "Couvre les combinaisons standard du pinyin moderne (avec abréviations).",
+    "La sortie est mnémotechnique pour francophones (pas de vraie API phonétique).",
+    "Le ton ne change pas la chaîne FR (il gère la couleur/hauteur ailleurs)."
+  ]
+}
