@@ -506,21 +506,21 @@ export default function CharacterReader() {
         __html: `
           .mandarin-syllable {
             display: inline-block;
-            padding: 8px 12px;
-            margin: 4px 2px;
-            border-radius: 8px;
+            padding: 6px 8px;
+            margin: 2px -1px 2px 0;
             font-family: 'Noto Sans SC', system-ui, sans-serif;
             font-size: 1.5rem;
             line-height: 1.4;
             cursor: pointer;
             transition: all 0.2s ease;
             background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            position: relative;
           }
           
-          /* Espacement large après la dernière syllabe d'un mot */
+          /* Espacement large SEULEMENT après la fin d'un mot */
           .mandarin-syllable.word-end {
-            margin-right: 16px;
+            margin-right: 20px;
           }
           
           .mandarin-syllable.active {
