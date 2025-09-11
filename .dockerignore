@@ -1,0 +1,42 @@
+# Fichiers de dépendances et de cache
+node_modules
+.npm
+.pnpm-store
+
+# Fichiers de configuration locaux
+.env
+.env.local
+.env.*.local
+
+# Dossiers de build et de sortie des applications
+apps/*/.next
+apps/*/dist
+apps/*/build
+services/*/dist
+services/*/build
+packages/*/dist
+packages/*/build
+out
+
+# Cache Turbo
+.turbo
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers de l'IDE
+.vscode
+.idea
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Tests et rapports
+coverage
+playwright-report
+test-results

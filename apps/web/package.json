@@ -41,8 +41,10 @@
     "i18next": "^23.7.0",
     "react-i18next": "^13.5.0",
     "i18next-browser-languagedetector": "^7.2.0",
+    "i18next-http-backend": "^2.4.0",
     "lucide-react": "^0.294.0",
-    "framer-motion": "^10.16.0"
+    "framer-motion": "^10.16.0",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

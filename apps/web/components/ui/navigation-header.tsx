@@ -11,6 +11,7 @@ export function NavigationHeader() {
   const { t } = useTranslation();
 
   const navItems = [
+    { href: '/entrainement', icon: '🎯', label: 'Entraînement' },
     { href: '/prononciation', icon: '🎵', label: t('navigation.pronunciation') },
     { href: '/lecture', icon: '📖', label: t('navigation.reading') },
     { href: '/culture', icon: '🏮', label: t('navigation.culture') },

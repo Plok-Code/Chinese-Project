@@ -1,53 +1,16 @@
-version: '3.8'
-
 services:
   web:
     build:
-      context: ./apps/web
+      context: .
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
     volumes:
-      - ./apps/web:/app
-      - /app/node_modules
-      - /app/.next
-    depends_on:
-      - speech-api
-
-  speech-api:
-    build:
-      context: ./services/speech-api
-      dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
-    environment:
-      - PYTHONPATH=/app
-      - DATABASE_URL=sqlite:///./mandarin_trainer.db
-      - REDIS_URL=redis://redis:6379
-      - CORS_ORIGINS=["http://localhost:3000"]
-    volumes:
-      - ./services/speech-api:/app
-      - ./packages/content/vocabulary.json:/app/data/vocabulary.json:ro
-      - ./packages/content/pinyin_fr_rules.json:/app/data/pinyin_fr_rules.json:ro
-    depends_on:
-      - redis
-
-  srs-api:
-    build:
-      context: ./services/srs-api
-      dockerfile: Dockerfile
-    ports:
-      - "8001:8000"
-    environment:
-      - PYTHONPATH=/app
-      - DATABASE_URL=sqlite:///./srs.db
-      - REDIS_URL=redis://redis:6379
-    volumes:
-      - ./services/srs-api:/app
-    depends_on:
-      - redis
+      - ./apps/web:/app/apps/web
+      - /app/apps/web/node_modules
+      - /app/apps/web/.next
 
   redis:
     image: redis:7-alpine

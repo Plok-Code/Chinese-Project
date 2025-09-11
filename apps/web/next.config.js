@@ -1,30 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: [],
-  },
+  output: 'standalone',
   i18n: {
     locales: ['fr', 'en'],
     defaultLocale: 'fr',
   },
-  async rewrites() {
-    return [
-      {
-        source: '/api/speech/:path*',
-        destination: process.env.SPEECH_API_URL 
-          ? `${process.env.SPEECH_API_URL}/:path*`
-          : '/api/not-found', // BFF fallback
-      },
-      {
-        source: '/api/srs/:path*',
-        destination: process.env.SRS_API_URL 
-          ? `${process.env.SRS_API_URL}/:path*`
-          : '/api/not-found', // BFF fallback
-      },
-    ];
-  },
-  webpack: (config, { isServer }) => {
-    // Handle audio files
+  webpack: (config) => {
     config.module.rules.push({
       test: /\.(mp3|ogg|wav)$/,
       use: {
@@ -35,7 +16,6 @@ const nextConfig = {
         },
       },
     });
-
     return config;
   },
 };
