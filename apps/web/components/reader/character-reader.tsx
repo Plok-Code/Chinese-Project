@@ -68,17 +68,29 @@ export default function CharacterReader() {
   useEffect(() => {
     const loadHSKData = () => {
       if (typeof window !== 'undefined' && (window as any).HSK_WORDS) {
-        console.log('HSK_WORDS trouvées:', (window as any).HSK_WORDS.length, 'mots');
-        setHskWords((window as any).HSK_WORDS);
+        const words = (window as any).HSK_WORDS;
+        console.log('HSK_WORDS trouvées:', words.length, 'mots');
+        
+        // Analyser les types de mots
+        const multiSyllables = words.filter((w: any) => w.tones_pattern.includes('-'));
+        const singleSyllables = words.filter((w: any) => !w.tones_pattern.includes('-'));
+        console.log('Mots multi-syllabes:', multiSyllables.length);
+        console.log('Mots mono-syllabe:', singleSyllables.length);
+        console.log('Exemples multi-syllabes:', multiSyllables.slice(0, 5).map((w: any) => `${w.simplified} (${w.tones_pattern})`));
+        
+        setHskWords(words);
       } else {
         console.log('HSK_WORDS non trouvées, utilisation du fallback');
-        // Fallback data si pas trouvé
+        // Fallback data avec plus de mots multi-syllabes
         setHskWords([
           { simplified: '你好', pinyin_marks: 'nǐ hǎo', tones_pattern: '3-3' },
           { simplified: '中国', pinyin_marks: 'zhōng guó', tones_pattern: '1-2' },
           { simplified: '老师', pinyin_marks: 'lǎo shī', tones_pattern: '3-1' },
           { simplified: '妈妈', pinyin_marks: 'mā ma', tones_pattern: '1-0' },
-          { simplified: '谢谢', pinyin_marks: 'xiè xie', tones_pattern: '4-0' }
+          { simplified: '谢谢', pinyin_marks: 'xiè xie', tones_pattern: '4-0' },
+          { simplified: '北京大学', pinyin_marks: 'běi jīng dà xué', tones_pattern: '3-1-4-2' },
+          { simplified: '电脑', pinyin_marks: 'diàn nǎo', tones_pattern: '4-3' },
+          { simplified: '手机', pinyin_marks: 'shǒu jī', tones_pattern: '3-1' }
         ]);
       }
     };
@@ -223,10 +235,8 @@ export default function CharacterReader() {
       return;
     }
 
-    const validWords = hskWords.filter(word => {
-      const tones = word.tones_pattern.split('-').map(Number);
-      return tones.every(t => activeTones.has(t));
-    });
+    // Utiliser TOUS les mots HSK, le filtrage se fera au niveau des syllabes
+    const validWords = hskWords.length > 0 ? hskWords : [];
 
     if (validWords.length === 0) {
       setState(prev => ({ ...prev, sequence: [] }));
@@ -234,10 +244,37 @@ export default function CharacterReader() {
     }
 
     const sequence: Syllable[] = [];
-    while (sequence.length < state.length) {
+    let attempts = 0;
+    const maxAttempts = state.length * 10; // Éviter les boucles infinies
+    
+    while (sequence.length < state.length && attempts < maxAttempts) {
+      attempts++;
       const randomWord = validWords[Math.floor(Math.random() * validWords.length)];
       if (randomWord) {
-        sequence.push(...wordToSyllables(randomWord));
+        const syllables = wordToSyllables(randomWord);
+        // Ajouter toutes les syllabes du mot
+        for (const syllable of syllables) {
+          if (sequence.length >= state.length) break;
+          // Filtrer seulement si le ton de cette syllabe spécifique est autorisé
+          if (activeTones.has(syllable.tone)) {
+            sequence.push(syllable);
+          }
+        }
+      }
+    }
+
+    // Si pas assez de syllabes trouvées avec le filtre, relaxer les contraintes
+    if (sequence.length < state.length && validWords.length > 0) {
+      console.log(`Seulement ${sequence.length} syllabes trouvées avec filtrage, ajout de syllabes supplémentaires`);
+      while (sequence.length < state.length) {
+        const randomWord = validWords[Math.floor(Math.random() * validWords.length)];
+        if (randomWord) {
+          const syllables = wordToSyllables(randomWord);
+          for (const syllable of syllables) {
+            if (sequence.length >= state.length) break;
+            sequence.push(syllable);
+          }
+        }
       }
     }
 
