@@ -4,19 +4,19 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useTranslation } from '@/lib/hooks/useTranslation';
-import { LanguageSwitcher } from '@/components/ui/language-switcher';
 
 export function NavigationHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useTranslation();
 
   const navItems = [
-    { href: '/entrainement', icon: '🎯', label: 'Entraînement' },
     { href: '/prononciation', icon: '🎵', label: t('navigation.pronunciation') },
+    { href: '/ecoute', icon: '👂', label: 'Écoute' },
+    { href: '/ecriture', icon: '✍️', label: 'Écriture' },
     { href: '/lecture', icon: '📖', label: t('navigation.reading') },
     { href: '/culture', icon: '🏮', label: t('navigation.culture') },
-    { href: '/guide', icon: '🗺️', label: t('navigation.guide') },
     { href: '/aide', icon: '❓', label: t('navigation.help') },
+    { href: '/parametres', icon: '⚙️', label: 'Paramètres' },
   ];
 
   return (
@@ -43,7 +43,6 @@ export function NavigationHeader() {
                 <span>{item.label}</span>
               </Link>
             ))}
-            <LanguageSwitcher />
           </nav>
 
           {/* Mobile menu button */}

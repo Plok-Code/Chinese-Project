@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import CharacterReader from '@/components/reader/character-reader';
 
 export const metadata: Metadata = {
   title: 'Prononciation chinoise - Mandarin Trainer',
@@ -8,7 +9,26 @@ export const metadata: Metadata = {
 export default function PrononciationPage() {
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">🎵 Prononciation</h1>
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          🎵 Entraînement à la Prononciation
+        </h1>
+        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          Maîtrisez les sons du mandarin avec métronome, choix de tons et analyse des caractères
+        </p>
+      </div>
+
+      {/* Character Reader avec métronome et outils de prononciation */}
+      <div className="mb-12">
+        <h2 className="text-2xl font-bold text-center mb-8">
+          🎯 Entraîneur de prononciation interactif
+        </h2>
+        <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+          Choisissez le nombre de caractères, les tons à travailler, et utilisez le métronome 
+          pour perfectionner votre prononciation du mandarin.
+        </p>
+        <CharacterReader />
+      </div>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {modules.map((module) => (

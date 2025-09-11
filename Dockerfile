@@ -4,11 +4,17 @@
 FROM node:18-alpine AS base
 WORKDIR /app
 
-# Copier TOUT le projet
-COPY . .
+# Copier les fichiers de configuration du monorepo
+COPY package*.json ./
+COPY turbo.json ./
+COPY apps/web/package*.json ./apps/web/
+COPY packages/content/package*.json ./packages/content/
 
 # Installer TOUTES les dépendances du monorepo
 RUN npm install
+
+# Copier le reste du code
+COPY . .
 
 # ==============================================================================
 # Etape 2: Build de l'application 'web'
@@ -35,12 +41,15 @@ RUN adduser --system --uid 1001 nextjs
 # Copier les fichiers de production optimisés
 COPY --from=builder /app/apps/web/.next/standalone ./
 COPY --from=builder /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=builder /app/apps/web/public ./apps/web/public
 
 # Changer le propriétaire des fichiers
+RUN chown -R nextjs:nodejs /app
 USER nextjs
 
 EXPOSE 3000
 ENV PORT 3000
 
-# Lancer le serveur Next.js depuis la racine où se trouve maintenant server.js
-CMD ["node", "apps/web/server.js"]
+# Définir le répertoire de travail sur le répertoire où se trouve server.js
+WORKDIR /app/apps/web
+CMD ["node", "server.js"]
