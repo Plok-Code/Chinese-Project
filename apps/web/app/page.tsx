@@ -1,17 +1,66 @@
+'use client';
+
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import { useTranslation } from '@/lib/hooks/useTranslation';
 
 export default function HomePage() {
+  const { t } = useTranslation();
+
+  const sections = [
+    {
+      href: '/prononciation',
+      icon: '🎵',
+      title: t('navigation.pronunciation'),
+      description: 'Maîtrisez les tons, initiales et finales du mandarin'
+    },
+    {
+      href: '/lecture',
+      icon: '📖',
+      title: t('navigation.reading'),
+      description: 'Du pinyin aux caractères : progression naturelle'
+    },
+    {
+      href: '/culture',
+      icon: '🏮',
+      title: t('navigation.culture'),
+      description: 'Découvrez la richesse de la civilisation chinoise'
+    },
+    {
+      href: '/guide',
+      icon: '🗺️',
+      title: t('navigation.guide'),
+      description: 'Ressources et méthodes pour bien commencer'
+    },
+  ];
+
+  const features = [
+    {
+      icon: '🇫🇷',
+      title: t('homepage.features.phonetics.title'),
+      description: t('homepage.features.phonetics.description')
+    },
+    {
+      icon: '🎧',
+      title: t('homepage.features.audio.title'),
+      description: t('homepage.features.audio.description')
+    },
+    {
+      icon: '📱',
+      title: t('homepage.features.pwa.title'),
+      description: t('homepage.features.pwa.description')
+    },
+  ];
+
   return (
     <div className="container mx-auto px-4 py-12">
       {/* Hero Section */}
       <section className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Mandarin Trainer
+          {t('homepage.title')}
         </h1>
         <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-          Maîtrisez la prononciation chinoise avec notre méthode innovante 
-          combinant phonétique française et exercices interactifs
+          {t('homepage.subtitle')}
         </p>
         <div className="text-6xl mb-8">🇨🇳</div>
       </section>
@@ -32,7 +81,7 @@ export default function HomePage() {
               {section.description}
             </p>
             <div className="flex items-center text-blue-600 text-sm font-medium">
-              Découvrir <ChevronRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              {t('homepage.discover')} <ChevronRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
         ))}
@@ -41,7 +90,7 @@ export default function HomePage() {
       {/* Features Preview */}
       <section className="bg-white rounded-xl p-8 shadow-sm border border-gray-200">
         <h2 className="text-2xl font-bold text-center mb-8">
-          Pourquoi Mandarin Trainer ?
+          {t('homepage.whyTitle')}
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {features.map((feature, index) => (
@@ -58,48 +107,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-const sections = [
-  {
-    href: '/prononciation',
-    icon: '🎵',
-    title: 'Prononciation',
-    description: 'Maîtrisez les tons, initiales et finales du mandarin'
-  },
-  {
-    href: '/lecture',
-    icon: '📖',
-    title: 'Lecture',
-    description: 'Du pinyin aux caractères : progression naturelle'
-  },
-  {
-    href: '/culture',
-    icon: '🏮',
-    title: 'Culture',
-    description: 'Découvrez la richesse de la civilisation chinoise'
-  },
-  {
-    href: '/guide',
-    icon: '🗺️',
-    title: 'Guide',
-    description: 'Ressources et méthodes pour bien commencer'
-  },
-];
-
-const features = [
-  {
-    icon: '🇫🇷',
-    title: 'Phonétique française',
-    description: 'Système unique de transcription pour francophones'
-  },
-  {
-    icon: '🎧',
-    title: 'Audio interactif',
-    description: 'Exercices avec reconnaissance vocale et feedback'
-  },
-  {
-    icon: '📱',
-    title: 'Progressive Web App',
-    description: 'Fonctionnement hors ligne et sur tous vos appareils'
-  },
-];

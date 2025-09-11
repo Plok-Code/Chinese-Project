@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Noto_Sans_SC } from 'next/font/google';
 import './globals.css';
 import { NavigationHeader } from '@/components/ui/navigation-header';
-import { Providers } from './providers';
+import { Providers } from '@/app/providers';
 
 const inter = Inter({ 
   subsets: ['latin'],
