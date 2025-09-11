@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
 import CharacterReader from '@/components/reader/character-reader';
 
 export const metadata: Metadata = {
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
 
 export default function PrononciationPage() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <>
+      <Script src="/data_hsk3.js" strategy="beforeInteractive" />
+      <div className="container mx-auto px-4 py-8">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           🎵 Entraînement à la Prononciation
@@ -60,7 +63,8 @@ export default function PrononciationPage() {
           ))}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
 

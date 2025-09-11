@@ -68,8 +68,10 @@ export default function CharacterReader() {
   useEffect(() => {
     const loadHSKData = () => {
       if (typeof window !== 'undefined' && (window as any).HSK_WORDS) {
+        console.log('HSK_WORDS trouvées:', (window as any).HSK_WORDS.length, 'mots');
         setHskWords((window as any).HSK_WORDS);
       } else {
+        console.log('HSK_WORDS non trouvées, utilisation du fallback');
         // Fallback data si pas trouvé
         setHskWords([
           { simplified: '你好', pinyin_marks: 'nǐ hǎo', tones_pattern: '3-3' },
@@ -84,9 +86,16 @@ export default function CharacterReader() {
     // Essai de chargement immédiat
     loadHSKData();
 
-    // Si pas encore disponible, essayer après un délai
-    const timer = setTimeout(loadHSKData, 100);
-    return () => clearTimeout(timer);
+    // Si pas encore disponible, essayer après plusieurs délais
+    const timer1 = setTimeout(loadHSKData, 100);
+    const timer2 = setTimeout(loadHSKData, 500);
+    const timer3 = setTimeout(loadHSKData, 1000);
+    
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
   }, []);
 
   // Audio Context Setup
@@ -218,7 +227,7 @@ export default function CharacterReader() {
     
     const html = renderedSequence.map((syllable, index) => {
       let content = '';
-      let className = 'syllable';
+      let className = `syllable tone-${syllable.tone}`;
 
       switch (state.view) {
         case 'N1':
@@ -733,38 +742,38 @@ export default function CharacterReader() {
           filter: blur(0.2px);
         }
         
-        .syllable[data-tone="1"] { 
-          color: #2ECC71; 
+        .syllable.tone-1 { 
+          color: #2ECC71 !important; 
         }
-        .syllable[data-tone="1"]::after { 
+        .syllable.tone-1::after { 
           background: #2ECC71; 
         }
         
-        .syllable[data-tone="2"] { 
-          color: #3498DB; 
+        .syllable.tone-2 { 
+          color: #3498DB !important; 
         }
-        .syllable[data-tone="2"]::after { 
+        .syllable.tone-2::after { 
           background: #3498DB; 
         }
         
-        .syllable[data-tone="3"] { 
-          color: #9B59B6; 
+        .syllable.tone-3 { 
+          color: #9B59B6 !important; 
         }
-        .syllable[data-tone="3"]::after { 
+        .syllable.tone-3::after { 
           background: #9B59B6; 
         }
         
-        .syllable[data-tone="4"] { 
-          color: #E74C3C; 
+        .syllable.tone-4 { 
+          color: #E74C3C !important; 
         }
-        .syllable[data-tone="4"]::after { 
+        .syllable.tone-4::after { 
           background: #E74C3C; 
         }
         
-        .syllable[data-tone="0"] { 
-          color: #95A5A6; 
+        .syllable.tone-0 { 
+          color: #95A5A6 !important; 
         }
-        .syllable[data-tone="0"]::after { 
+        .syllable.tone-0::after { 
           background: #95A5A6; 
         }
         
