@@ -278,6 +278,9 @@ export default function CharacterReader() {
     let currentIndex = state.currentSyllableIndex;
 
     const tick = () => {
+      // Jouer le clic du métronome à chaque syllabe
+      playMetronomeClick();
+      
       currentIndex = (currentIndex + 1) % renderedSequence.length;
       setState(prev => ({ ...prev, currentSyllableIndex: currentIndex }));
       setActiveSyllable(currentIndex);
@@ -300,7 +303,7 @@ export default function CharacterReader() {
     };
 
     tick();
-  }, [state.currentSyllableIndex, state.bpm, applySandhiRules, setActiveSyllable]);
+  }, [state.currentSyllableIndex, state.bpm, applySandhiRules, setActiveSyllable, playMetronomeClick]);
 
   // Métronome en mode grille
   const startGridMetronome = useCallback(() => {
@@ -310,15 +313,17 @@ export default function CharacterReader() {
       playMetronomeClick();
       
       if (state.sequence.length > 0) {
-        const newIndex = (state.currentSyllableIndex + 1) % state.sequence.length;
-        setState(prev => ({ ...prev, currentSyllableIndex: newIndex }));
-        setActiveSyllable(newIndex);
+        setState(prev => {
+          const newIndex = (prev.currentSyllableIndex + 1) % state.sequence.length;
+          setActiveSyllable(newIndex);
+          return { ...prev, currentSyllableIndex: newIndex };
+        });
       }
     };
 
     tick(); // Premier tick immédiat
     metronomeTimerRef.current = setInterval(tick, interval);
-  }, [state.bpm, state.sequence.length, state.currentSyllableIndex, playMetronomeClick, setActiveSyllable]);
+  }, [state.bpm, state.sequence.length, playMetronomeClick, setActiveSyllable]);
 
   // Fonction TAP pour détecter le tempo
   const handleTap = useCallback(() => {
@@ -681,10 +686,10 @@ export default function CharacterReader() {
         </section>
 
         {/* Zone de lecture */}
-        <section className="bg-white rounded-xl shadow-lg border border-gray-200 p-8">
+        <section className="reader-section">
           <div
             ref={readerRef}
-            className="min-h-[200px] text-center leading-relaxed text-2xl"
+            className="min-h-[200px] text-center leading-relaxed text-2xl reader-zone"
             aria-live="polite"
           >
             {state.sequence.length === 0 && (
@@ -704,18 +709,24 @@ export default function CharacterReader() {
           display: inline-flex;
           flex-direction: column;
           align-items: center;
-          justify-content: flex-end;
-          padding: 0.25rem 0.55rem;
-          border-radius: 10px;
-          margin: 0.1rem 0.35rem 0.1rem 0;
-          transition: transform 0.12s ease, outline 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+          justify-content: center;
+          padding: 0.4rem 0.7rem;
+          border-radius: 12px;
+          margin: 0.2rem 0.4rem;
+          transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
           position: relative;
-          top: -3px;
           vertical-align: middle;
           font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
           font-size: 2rem;
           line-height: 2.2;
           cursor: pointer;
+          background: rgba(255, 255, 255, 0.4);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .syllable:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .syllable.view-n2 {
@@ -723,10 +734,13 @@ export default function CharacterReader() {
         }
         
         .syllable.active {
+          background: rgba(26, 115, 232, 0.15) !important;
           outline: 2px solid #1A73E8;
-          outline-offset: 4px;
-          transform: translateY(-1px) scale(1.04);
-          box-shadow: 0 10px 22px rgba(26, 115, 232, 0.12);
+          outline-offset: 2px;
+          transform: translateY(-2px) scale(1.06);
+          box-shadow: 0 6px 20px rgba(26, 115, 232, 0.25);
+          z-index: 10;
+          position: relative;
         }
 
         /* Coloration par tons avec soulignage coloré */
@@ -813,19 +827,30 @@ export default function CharacterReader() {
           filter: saturate(110%);
         }
 
-        /* Zone de lecture avec style amélioré */
+        /* Zone de lecture avec style original */
         .reader-section {
-          background: #FFFFFF;
-          border: 1px solid #E5E7EB;
+          background: #F8F9FA;
+          border: 1px solid #E2E8F0;
           border-radius: 14px;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 18px rgba(0,0,0,0.10);
-          padding: 1.35rem 1.2rem;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.12);
+          padding: 2rem 1.5rem;
+          margin-top: 1.5rem;
+          min-height: 240px;
+        }
+        
+        .reader-zone {
           font-size: 2rem;
           font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
-          line-height: 2.2;
+          line-height: 2.4;
           word-break: break-word;
           overflow-wrap: anywhere;
-          min-height: 200px;
+          padding: 1rem;
+          background: rgba(255, 255, 255, 0.7);
+          border-radius: 10px;
+          min-height: 180px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
       `}</style>
     </div>
