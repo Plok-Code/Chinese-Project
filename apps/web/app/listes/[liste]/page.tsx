@@ -3,8 +3,6 @@ import { notFound } from 'next/navigation';
 import { Ariane, Zh } from '@/components/kapian/elements';
 import { listes, titresListe } from '@/lib/kapian/donnees';
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return listes().map((l) => ({ liste: l.slug }));
 }

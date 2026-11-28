@@ -4,8 +4,6 @@ import { ficheDeUid, inventaire, rubriques } from '@/lib/kapian/donnees';
 import { plier } from '@/lib/kapian/texte';
 
 export const dynamic = 'force-static';
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return rubriques.map((r) => ({ fichier: `${r.id}.json` }));
 }

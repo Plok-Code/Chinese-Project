@@ -10,8 +10,6 @@ import {
   verifierRenvoisImprimes,
 } from '@/lib/kapian/donnees';
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   // Un renvoi imprimé dans un album qui ne mène à aucune fiche arrête la construction.
   verifierRenvoisImprimes();

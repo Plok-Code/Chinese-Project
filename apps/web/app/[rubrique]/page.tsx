@@ -10,8 +10,6 @@ import {
 } from '@/lib/kapian/donnees';
 import { nombre, plier, pluriel } from '@/lib/kapian/texte';
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return rubriques.map((r) => ({ rubrique: r.id }));
 }

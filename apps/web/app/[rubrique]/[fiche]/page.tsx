@@ -15,8 +15,6 @@ import {
 } from '@/lib/kapian/donnees';
 import { enLigneZh, markdown } from '@/lib/kapian/markdown';
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return fiches().map((f) => ({ rubrique: f.rubrique, fiche: f.slug }));
 }
