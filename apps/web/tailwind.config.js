@@ -1,94 +1,43 @@
 /** @type {import('tailwindcss').Config} */
+// Les couleurs viennent des jetons de app/kapian.css (clair et sombre) : les outils d'apprentissage
+// suivent ainsi le papier, l'encre et la laque du site, dans les deux thèmes.
+const jeton = (nom) => `var(--${nom})`;
+
 module.exports = {
-  darkMode: ["class"],
-  content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-  ],
-  prefix: "",
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       fontFamily: {
-        'inter': ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        'hanzi': ['var(--font-noto-sans-sc)', 'system-ui', 'sans-serif'],
+        hanzi: ['var(--zh)'],
+        sans: ['var(--sans)'],
+        serif: ['var(--serif)'],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        // Tone colors for Chinese learning
+        papier: jeton('papier'),
+        'papier-2': jeton('papier-2'),
+        surface: jeton('surface'),
+        encre: jeton('encre'),
+        'encre-2': jeton('encre-2'),
+        trait: jeton('trait'),
+        laque: jeton('laque'),
+        'laque-fonce': jeton('laque-fonce'),
+        'sur-laque': jeton('sur-laque'),
+        or: jeton('or'),
+        'or-vif': jeton('or-vif'),
+        lien: jeton('lien'),
+        neutre: jeton('neutre'),
+        'neutre-fonce': jeton('neutre-fonce'),
+        ok: jeton('ok'),
+        alerte: jeton('alerte'),
         tone: {
           1: '#2ECC71',
-          2: '#3498DB', 
+          2: '#3498DB',
           3: '#9B59B6',
           4: '#E74C3C',
-          neutral: '#95A5A6'
-        }
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
+          neutral: '#95A5A6',
         },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "fade-in": {
-          from: { opacity: "0", transform: "translateY(10px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.3s ease-out",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-}
+  plugins: [],
+};

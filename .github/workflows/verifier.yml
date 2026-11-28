@@ -1,0 +1,29 @@
+# Vérifie chaque pull request : lint, types, et construction complète du site.
+# La construction échoue si un renvoi imprimé dans un album ne mène à aucune fiche publiée.
+name: Vérifier
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npx eslint apps/web --ext .ts,.tsx --max-warnings=0
+      - name: Types
+        run: npx tsc --noEmit -p apps/web/tsconfig.json
+      - name: Construire le site
+        run: npm run build --workspace @mandarin-trainer/web
+        env:
+          NEXT_PUBLIC_BASE_PATH: /Chinese-Project
+          NEXT_TELEMETRY_DISABLED: 1

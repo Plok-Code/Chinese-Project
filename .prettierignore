@@ -1,0 +1,8 @@
+# Données générées par scripts/kapian/importer.py : réécrites à chaque import, jamais à la main.
+content/kapian/donnees/
+# Les fiches et pages sont du texte relu à la main : Prettier changerait *italique* en _italique_.
+content/
+apps/web/public/
+apps/web/out/
+apps/web/.next/
+package-lock.json

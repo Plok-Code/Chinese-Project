@@ -1,0 +1,340 @@
+{
+  "_note": "Réglages du site Kapian. Les noms de rubriques et les titres des fiches sont imprimés dans les albums (▸ La suite : menu Légendes > Cháng'é) : une fois un album publié, ne plus les renommer.",
+  "site": {
+    "nom": "Kapian",
+    "sous_titre": "La Chine en cartes",
+    "accroche": "La suite des légendes, des films, des chansons et de l'histoire que citent les albums CHINE, et de quoi apprendre le mandarin. Le site grandit album après album.",
+    "adresse": "",
+    "langue": "fr",
+    "region_donnees": "",
+    "_region_donnees": "Où Supabase garde les comptes, par exemple « Union européenne (Paris) ». Affiché dans la page Confidentialité."
+  },
+  "albums_publies": [
+    1
+  ],
+  "albums": {
+    "1": {
+      "code": "CHINE 1",
+      "titre": "Un nom avant minuit",
+      "cuir": "#9E1F28"
+    }
+  },
+  "groupes": [
+    "Récits",
+    "Œuvres",
+    "Langue",
+    "Vie"
+  ],
+  "rubriques": [
+    {
+      "id": "legendes",
+      "nom": "Légendes",
+      "groupe": "Récits",
+      "desc": "Mythes, contes, dieux et croyances populaires, racontés en entier."
+    },
+    {
+      "id": "histoire",
+      "nom": "Histoire",
+      "groupe": "Récits",
+      "desc": "Les épisodes que l'école chinoise raconte, des premiers rois à aujourd'hui."
+    },
+    {
+      "id": "visages",
+      "nom": "Visages",
+      "groupe": "Récits",
+      "desc": "Les personnes et les personnages que tout le monde connaît."
+    },
+    {
+      "id": "livres",
+      "nom": "Livres",
+      "groupe": "Œuvres",
+      "desc": "Romans, classiques, poèmes appris par cœur et textes de pensée."
+    },
+    {
+      "id": "ecrans",
+      "nom": "Écrans",
+      "groupe": "Œuvres",
+      "desc": "Films, séries, télévision, Gala du Nouvel An, internet et jeux."
+    },
+    {
+      "id": "musique",
+      "nom": "Musique",
+      "groupe": "Œuvres",
+      "desc": "Chansons, interprètes et playlists, de l'opéra à la cantopop."
+    },
+    {
+      "id": "arts",
+      "nom": "Arts",
+      "groupe": "Œuvres",
+      "desc": "Opéra, sketches, calligraphie, peinture et savoir-faire."
+    },
+    {
+      "id": "mots",
+      "nom": "Mots",
+      "groupe": "Langue",
+      "desc": "Chengyu et leur histoire, proverbes, xiēhòuyǔ, mots du quotidien et d'internet."
+    },
+    {
+      "id": "fetes",
+      "nom": "Fêtes",
+      "groupe": "Vie",
+      "desc": "Calendrier, fêtes, coutumes et grandes étapes de la vie."
+    },
+    {
+      "id": "cuisine",
+      "nom": "Cuisine",
+      "groupe": "Vie",
+      "desc": "Plats et boissons, pourquoi on les mange, et comment les faire."
+    },
+    {
+      "id": "quotidien",
+      "nom": "Quotidien",
+      "groupe": "Vie",
+      "desc": "École, travail, famille, marques, applis et sport."
+    },
+    {
+      "id": "lieux",
+      "nom": "Lieux",
+      "groupe": "Vie",
+      "desc": "Villes, paysages, monuments et peuples."
+    },
+    {
+      "id": "sciences",
+      "nom": "Sciences",
+      "groupe": "Vie",
+      "desc": "Inventions, grands chantiers, conquête spatiale et économie."
+    },
+    {
+      "id": "monde",
+      "nom": "Monde",
+      "groupe": "Vie",
+      "desc": "Le monde tel qu'on le voit depuis la Chine."
+    }
+  ],
+  "_repartition": "Règles appliquées dans l'ordre à chaque élément de l'inventaire ; la première qui convient décide de sa rubrique.",
+  "repartition": [
+    {
+      "si_dom": [
+        "D"
+      ],
+      "rubrique": "legendes"
+    },
+    {
+      "si_type": [
+        "personne",
+        "personnage"
+      ],
+      "rubrique": "visages"
+    },
+    {
+      "si_cl": [
+        "personne"
+      ],
+      "rubrique": "visages"
+    },
+    {
+      "si_type": [
+        "légende",
+        "histoire"
+      ],
+      "rubrique": "legendes"
+    },
+    {
+      "si_type": [
+        "plat",
+        "boisson"
+      ],
+      "rubrique": "cuisine"
+    },
+    {
+      "si_type": [
+        "expression",
+        "mot",
+        "proverbe",
+        "slogan",
+        "réplique"
+      ],
+      "rubrique": "mots"
+    },
+    {
+      "si_dom": [
+        "B"
+      ],
+      "rubrique": "mots"
+    },
+    {
+      "si_type": [
+        "chanson",
+        "musique"
+      ],
+      "rubrique": "musique"
+    },
+    {
+      "si_cl": [
+        "musique"
+      ],
+      "rubrique": "musique"
+    },
+    {
+      "si_type": [
+        "film",
+        "série",
+        "émission",
+        "sketch",
+        "mème"
+      ],
+      "rubrique": "ecrans"
+    },
+    {
+      "si_cl": [
+        "av"
+      ],
+      "rubrique": "ecrans"
+    },
+    {
+      "si_type": [
+        "poème",
+        "texte",
+        "œuvre"
+      ],
+      "rubrique": "livres"
+    },
+    {
+      "si_cl": [
+        "ecrit"
+      ],
+      "rubrique": "livres"
+    },
+    {
+      "si_dom": [
+        "K"
+      ],
+      "rubrique": "livres"
+    },
+    {
+      "si_dom": [
+        "E",
+        "F"
+      ],
+      "rubrique": "histoire"
+    },
+    {
+      "si_type": [
+        "fête",
+        "coutume"
+      ],
+      "rubrique": "fetes"
+    },
+    {
+      "si_dom": [
+        "G"
+      ],
+      "rubrique": "fetes"
+    },
+    {
+      "si_dom": [
+        "H"
+      ],
+      "rubrique": "cuisine"
+    },
+    {
+      "si_dom": [
+        "J"
+      ],
+      "rubrique": "arts"
+    },
+    {
+      "si_dom": [
+        "C"
+      ],
+      "rubrique": "legendes"
+    },
+    {
+      "si_type": [
+        "lieu"
+      ],
+      "rubrique": "lieux"
+    },
+    {
+      "si_dom": [
+        "O"
+      ],
+      "rubrique": "lieux"
+    },
+    {
+      "si_dom": [
+        "N"
+      ],
+      "rubrique": "sciences"
+    },
+    {
+      "si_dom": [
+        "P"
+      ],
+      "rubrique": "monde"
+    },
+    {
+      "si_dom": [
+        "L"
+      ],
+      "rubrique": "ecrans"
+    },
+    {
+      "rubrique": "quotidien"
+    }
+  ],
+  "listes_familles": [
+    {
+      "nom": "Musique",
+      "prefixes": [
+        "radio",
+        "cantopop",
+        "rock",
+        "teresa",
+        "taiwan",
+        "pouvoir",
+        "patriotiques",
+        "peuples",
+        "poemes",
+        "classique",
+        "films",
+        "generiques",
+        "instruments",
+        "opera",
+        "nouvelan",
+        "shanghai",
+        "stylechinois"
+      ]
+    },
+    {
+      "nom": "Écrans",
+      "prefixes": [
+        "cine",
+        "tv",
+        "youtube",
+        "senscritique_jeux",
+        "spotify_podcasts"
+      ]
+    },
+    {
+      "nom": "Livres",
+      "prefixes": [
+        "lire",
+        "bd"
+      ]
+    },
+    {
+      "nom": "Lieux",
+      "prefixes": [
+        "map_"
+      ]
+    },
+    {
+      "nom": "Langue",
+      "prefixes": [
+        "quizlet",
+        "kit_"
+      ]
+    }
+  ]
+}
