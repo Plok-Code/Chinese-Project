@@ -240,3 +240,4 @@ window.HSK_WORDS = [
   { simplified:'打印', pinyin_marks:'dǎ yìn', tones_pattern:'3-4' },
   { simplified:'复印', pinyin_marks:'fù yìn', tones_pattern:'4-4' }
 ];
+window.dispatchEvent(new Event('hsk-pret'));
