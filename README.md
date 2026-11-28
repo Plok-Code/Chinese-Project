@@ -1,219 +1,60 @@
-# 🇨🇳 Mandarin Trainer
+# Kapian 卡片
 
-Modern web application for learning Chinese pronunciation with French phonetic assistance.
+Kapian veut dire carte en chinois. C'est le site compagnon des albums CHINE, des albums de cartes Wiki-Pick qui racontent la Chine à travers une famille chinoise. Quand un album croise une légende, un film, une chanson ou un épisode d'histoire, il en raconte le début et envoie le lecteur ici pour la suite :
 
-## 🏗️ Architecture
-
-### Modern Tech Stack
-- **Frontend**: Next.js 14 + TypeScript + Tailwind CSS
-- **Backend**: Python FastAPI + SQLAlchemy + Redis
-- **Database**: PostgreSQL (production) / SQLite (development)
-- **Deployment**: Docker + Docker Compose
-
-### Design Principles
-- **Clean Architecture**: Domain, Application, Infrastructure layers
-- **SOLID Principles**: Single responsibility, Open/closed, etc.
-- **Domain-Driven Design**: Rich domain models and ubiquitous language
-- **Dependency Injection**: Testable and maintainable code
-- **Event-Driven**: Reactive UI with state management
-
-## 🚀 Quick Start
-
-### Development
-```bash
-# Install dependencies
-npm run setup
-
-# Start development servers
-docker-compose up -d
-
-# Frontend: http://localhost:3000
-# Backend API: http://localhost:8000
-# API Docs: http://localhost:8000/docs
+```
+▸ La suite : menu Légendes > Cháng'é
 ```
 
-### Local Development (without Docker)
-```bash
-# Frontend
-cd apps/web
+Le site est en construction, et il le dit. Il veut à terme tout apprendre de la Chine : la langue, l'histoire, la culture, et ce qu'il faut savoir pour y vivre.
+
+## Ce qui existe aujourd'hui
+
+- **La suite des albums** : les fiches annoncées par les albums, rangées dans 14 rubriques (Légendes, Histoire, Écrans, Musique, Mots…), avec tout l'inventaire de ce que les Chinois connaissent.
+- **Les albums page par page** : on tape le numéro de la page qu'on lit, on voit ses cartes et les fiches qui la prolongent.
+- **83 listes** : films, chansons, poèmes, séries, plats.
+- **Une recherche** qui comprend le pinyin sans accents, les caractères chinois et le français : `chang e`, `Cháng'é` et `嫦娥` mènent au même endroit.
+- **Apprendre le mandarin** : trois outils pour les tons, la prononciation et le pinyin, en attendant les cours.
+- **Les comptes** : gratuits, pour garder ses fiches et être prévenu quand un album sort.
+
+## Organisation du dépôt
+
+| Chemin | Rôle |
+|---|---|
+| `apps/web/` | Le site : Next.js 14, entièrement statique (`output: 'export'`) |
+| `content/kapian/` | Tout le texte : fiches, pages, réglages, données importées |
+| `scripts/kapian/importer.py` | Importe l'inventaire, les albums et les listes dans `content/kapian/donnees/` |
+| `supabase/comptes.sql` | Les tables et les règles des comptes, à lancer une fois dans Supabase |
+| `docs/` | Les modes d'emploi |
+| `.github/workflows/` | Mise en ligne sur GitHub Pages, et vérification des pull requests |
+
+Il n'y a pas de serveur : le site est un dossier de fichiers. Les comptes passent par Supabase, appelé directement depuis le navigateur. Les règles de la base (Row Level Security) font que chacun ne voit que son propre compte.
+
+## Commandes
+
+Node 18 ou plus.
+
+```powershell
 npm install
-npm run dev
-
-# Backend (when implemented)
-cd services/speech-api
-pip install -r requirements.txt
-uvicorn main:app --reload
 ```
 
-## 📁 Project Structure
-
-```
-mandarin-trainer/
-├── apps/
-│   └── web/                    # Next.js 14 TypeScript app
-│       ├── app/                # Next.js app router
-│       ├── components/         # React components
-│       ├── lib/                # Utilities and domain logic
-│       ├── package.json
-│       └── tsconfig.json
-├── services/                   # Backend microservices
-│   ├── speech-api/            # Speech recognition & synthesis
-│   └── srs-api/               # Spaced repetition system
-├── packages/                   # Shared packages
-│   └── content/               # Vocabulary & phonetics data
-│       ├── vocabulary.json    # 3000+ HSK words
-│       └── pinyin_fr_rules.json # French phonetic rules
-├── content/                   # MDX articles and guides
-├── scripts/                   # Build and deployment scripts
-├── turbo.json                 # Turbo monorepo config
-├── docker-compose.yml
-└── README.md
+```powershell
+npm run dev --workspace @mandarin-trainer/web
 ```
 
-## 🎯 Features
+Le site s'ouvre sur http://localhost:3000.
 
-### Core Learning System
-- **4 Display Modes**: N1 (Pinyin + French), N2 (Pinyin), N3 (Characters + Pinyin), N4 (Characters)
-- **French Phonetics**: `nǐ [ni]`, `xiè [chié]`, `zhōng [joung]`
-- **Tone Recognition**: Visual and audio training for 4 Chinese tones
-- **Smart Sequencing**: Adaptive word selection based on learning progress
-
-### Technical Features
-- **3000+ HSK Words**: Complete vocabulary database
-- **Real-time Audio**: Web Audio API with tone synthesis
-- **Responsive Design**: Mobile-first responsive interface
-- **Offline Support**: PWA with caching strategies
-- **Analytics**: Learning progress tracking
-
-## 🔧 Development
-
-### Code Quality
-```bash
-# Monorepo commands
-npm run lint          # Lint all packages
-npm run type-check    # TypeScript checking
-npm run test          # Run all tests
-npm run format        # Format all code
-
-# Per-package commands
-cd apps/web
-npm run lint
-npm run type-check
-npm run test
+```powershell
+npm run build --workspace @mandarin-trainer/web
 ```
 
-### API Documentation
-- **OpenAPI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
+Construit le site dans `apps/web/out/`. La construction échoue si un album imprime un renvoi qui ne mène à aucune fiche publiée.
 
-### Database Migrations
-```bash
-cd backend
-alembic revision --autogenerate -m "description"
-alembic upgrade head
-```
+## Modes d'emploi
 
-## 🎨 Design System
+- [Mettre le site en ligne, avec les comptes](docs/mise-en-ligne.md) : GitHub Pages, Supabase, les e-mails.
+- [Écrire les fiches et ajouter un album](docs/contenu.md).
 
-### Component Architecture
-- **Atomic Design**: Atoms, molecules, organisms
-- **Compound Components**: Self-contained component APIs
-- **Render Props**: Flexible component composition
-- **Custom Hooks**: Reusable stateful logic
+## Contribuer
 
-### State Management
-- **Zustand**: Lightweight state management
-- **React Query**: Server state synchronization
-- **Local State**: React hooks for component state
-
-## 📚 Learning Path
-
-### For Developers
-1. **Domain Layer**: Study `app/domain/entities/`
-2. **Use Cases**: Review `app/application/services/`
-3. **API Design**: Explore `app/api/v1/`
-4. **Frontend Architecture**: Check `frontend/src/lib/`
-
-### For Contributors
-1. Read [CONTRIBUTING.md](./docs/CONTRIBUTING.md)
-2. Check [API.md](./docs/API.md) for endpoints
-3. Review [ARCHITECTURE.md](./docs/ARCHITECTURE.md)
-
-## 🧪 Testing
-
-### Test Structure
-```bash
-frontend/
-├── __tests__/
-│   ├── components/
-│   ├── hooks/
-│   └── utils/
-backend/
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   └── e2e/
-```
-
-### Run Tests
-```bash
-# Frontend tests
-npm test
-npm run test:e2e
-
-# Backend tests
-pytest
-pytest --cov=app tests/
-```
-
-## 🚢 Deployment
-
-### Production Build
-```bash
-# Build all services
-docker-compose -f docker-compose.prod.yml build
-
-# Deploy
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-### Environment Variables
-```bash
-# Frontend (.env.local)
-NEXT_PUBLIC_API_URL=https://api.mandarin-trainer.com
-NEXT_PUBLIC_ENVIRONMENT=production
-
-# Backend (.env)
-DATABASE_URL=postgresql://user:pass@localhost:5432/mandarin_trainer
-REDIS_URL=redis://localhost:6379
-SECRET_KEY=your-secret-key
-```
-
-## 📈 Monitoring
-
-### Metrics
-- **Frontend**: Core Web Vitals, User interactions
-- **Backend**: Request latency, Error rates, Database performance
-- **Business**: Learning progress, User engagement
-
-### Logging
-- **Structured Logging**: JSON format with correlation IDs
-- **Error Tracking**: Sentry integration
-- **Performance**: APM monitoring
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/amazing-feature`)
-3. Follow code style and write tests
-4. Commit changes (`git commit -m 'Add amazing feature'`)
-5. Push to branch (`git push origin feature/amazing-feature`)
-6. Open Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
-
----
-
-**🇨🇳 Happy Chinese Learning!**
+Les messages de commit suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/) (`feat:`, `fix:`, `docs:`…). Avant chaque commit, le lint, Prettier et la vérification des types tournent sur les fichiers modifiés.

@@ -40,3 +40,6 @@ Thumbs.db
 coverage
 playwright-report
 test-results
+# Constructions du site
+apps/web/.next
+apps/web/out
