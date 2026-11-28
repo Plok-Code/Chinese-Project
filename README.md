@@ -32,7 +32,7 @@ Il n'y a pas de serveur : le site est un dossier de fichiers. Les comptes passen
 
 ## Commandes
 
-Node 18 ou plus.
+Node 22 ou plus (les bibliothèques de Supabase l'exigent).
 
 ```powershell
 npm install

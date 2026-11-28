@@ -28,7 +28,7 @@
     "@commitlint/config-conventional": "^18.4.0"
   },
   "engines": {
-    "node": ">=18.0.0",
+    "node": ">=22.0.0",
     "npm": ">=9.0.0"
   },
   "packageManager": "npm@9.8.1"
